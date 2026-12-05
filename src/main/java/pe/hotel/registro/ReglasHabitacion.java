@@ -11,7 +11,7 @@ public class ReglasHabitacion {
         if (!nombreValido(formulario.cliente())) {
             return Avisos.NOMBRE;
         }
-        if (!formulario.fechaReserva().isAfter(hoy)) {
+        if (!fechaValida(formulario.fechaReserva(), hoy)) {
             return Avisos.FECHA;
         }
         return Avisos.EXITO;
@@ -23,5 +23,9 @@ public class ReglasHabitacion {
 
     private boolean nombreValido(String cliente) {
         return cliente.chars().filter(Character::isLetter).count() >= 4;
+    }
+
+    private boolean fechaValida(LocalDate fechaReserva, LocalDate hoy) {
+        return fechaReserva.isAfter(hoy);
     }
 }
