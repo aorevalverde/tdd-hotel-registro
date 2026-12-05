@@ -11,6 +11,9 @@ public class ReglasHabitacion {
         if (!nombreValido(formulario.cliente())) {
             return Avisos.NOMBRE;
         }
+        if (!formulario.fechaReserva().isAfter(hoy)) {
+            return Avisos.FECHA;
+        }
         return Avisos.EXITO;
     }
 
