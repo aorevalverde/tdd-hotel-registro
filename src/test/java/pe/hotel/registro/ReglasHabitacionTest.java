@@ -35,4 +35,10 @@ class ReglasHabitacionTest {
         FormularioHabitacion f = new FormularioHabitacion("205", "Maria", HOY);
         assertEquals("Debe ingresar una fecha valida", reglas.evaluar(f, HOY));
     }
+
+    @Test
+    void prueba5_clienteEnBlanco_pideDatosRequeridos() {
+        FormularioHabitacion f = new FormularioHabitacion("205", "", HOY.plusDays(10));
+        assertEquals("Debe ingresar los datos requeridos", reglas.evaluar(f, HOY));
+    }
 }
