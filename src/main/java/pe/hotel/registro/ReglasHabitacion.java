@@ -8,7 +8,7 @@ public class ReglasHabitacion {
         if (!numeroValido(formulario.numero())) {
             return Avisos.HABITACION;
         }
-        if (formulario.cliente().chars().filter(Character::isLetter).count() < 4) {
+        if (!nombreValido(formulario.cliente())) {
             return Avisos.NOMBRE;
         }
         return Avisos.EXITO;
@@ -16,5 +16,9 @@ public class ReglasHabitacion {
 
     private boolean numeroValido(String numero) {
         return numero.matches("[123]\\d{2}");
+    }
+
+    private boolean nombreValido(String cliente) {
+        return cliente.chars().filter(Character::isLetter).count() >= 4;
     }
 }
