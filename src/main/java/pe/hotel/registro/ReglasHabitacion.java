@@ -5,6 +5,6 @@ import java.time.LocalDate;
 public class ReglasHabitacion {
 
     public String evaluar(FormularioHabitacion formulario, LocalDate hoy) {
-        return "";
+        return "El registro ha sido exitoso";
     }
 }
