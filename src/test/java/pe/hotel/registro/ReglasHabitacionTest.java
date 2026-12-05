@@ -1,0 +1,19 @@
+package pe.hotel.registro;
+
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class ReglasHabitacionTest {
+
+    private static final LocalDate HOY = LocalDate.of(2026, 12, 5);
+    private final ReglasHabitacion reglas = new ReglasHabitacion();
+
+    @Test
+    void prueba1_datosValidos_registroExitoso() {
+        FormularioHabitacion f = new FormularioHabitacion("205", "Maria", HOY.plusDays(10));
+        assertEquals("El registro ha sido exitoso", reglas.evaluar(f, HOY));
+    }
+}
