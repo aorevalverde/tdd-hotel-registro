@@ -8,6 +8,9 @@ public class ReglasHabitacion {
         if (!numeroValido(formulario.numero())) {
             return Avisos.HABITACION;
         }
+        if (formulario.cliente().chars().filter(Character::isLetter).count() < 4) {
+            return Avisos.NOMBRE;
+        }
         return Avisos.EXITO;
     }
 

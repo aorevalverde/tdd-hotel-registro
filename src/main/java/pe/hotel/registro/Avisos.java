@@ -4,6 +4,7 @@ public final class Avisos {
 
     public static final String EXITO = "El registro ha sido exitoso";
     public static final String HABITACION = "Ingrese una habitación valida";
+    public static final String NOMBRE = "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
 
     private Avisos() {
     }
