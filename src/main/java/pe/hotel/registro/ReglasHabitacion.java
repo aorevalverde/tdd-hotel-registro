@@ -5,6 +5,9 @@ import java.time.LocalDate;
 public class ReglasHabitacion {
 
     public String evaluar(FormularioHabitacion formulario, LocalDate hoy) {
+        if (formulario.numero().isBlank() || formulario.cliente().isBlank()) {
+            return Avisos.VACIO;
+        }
         if (!numeroValido(formulario.numero())) {
             return Avisos.HABITACION;
         }
