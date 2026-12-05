@@ -22,4 +22,11 @@ class ReglasHabitacionTest {
         FormularioHabitacion f = new FormularioHabitacion("450", "Maria", HOY.plusDays(10));
         assertEquals("Ingrese una habitación valida", reglas.evaluar(f, HOY));
     }
+
+
+    @Test
+    void prueba3_nombreConTresLetras_esInvalido() {
+        FormularioHabitacion f = new FormularioHabitacion("205", "Lu1s", HOY.plusDays(10));
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", reglas.evaluar(f, HOY));
+    }
 }
