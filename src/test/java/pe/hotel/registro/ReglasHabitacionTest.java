@@ -16,4 +16,10 @@ class ReglasHabitacionTest {
         FormularioHabitacion f = new FormularioHabitacion("205", "Maria", HOY.plusDays(10));
         assertEquals("El registro ha sido exitoso", reglas.evaluar(f, HOY));
     }
+
+    @Test
+    void prueba2_habitacionFueraDeRango_esInvalida() {
+        FormularioHabitacion f = new FormularioHabitacion("450", "Maria", HOY.plusDays(10));
+        assertEquals("Ingrese una habitación valida", reglas.evaluar(f, HOY));
+    }
 }
