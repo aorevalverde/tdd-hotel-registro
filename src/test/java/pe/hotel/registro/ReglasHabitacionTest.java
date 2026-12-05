@@ -29,4 +29,10 @@ class ReglasHabitacionTest {
         FormularioHabitacion f = new FormularioHabitacion("205", "Lu1s", HOY.plusDays(10));
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", reglas.evaluar(f, HOY));
     }
+
+    @Test
+    void prueba4_fechaIgualAHoy_esInvalida() {
+        FormularioHabitacion f = new FormularioHabitacion("205", "Maria", HOY);
+        assertEquals("Debe ingresar una fecha valida", reglas.evaluar(f, HOY));
+    }
 }
